@@ -1,0 +1,120 @@
+body {
+      background-color: #f8f8f8;
+      font-family: 'Arial', sans-serif;
+      text-align: center;
+      margin: 0;
+    }
+
+    /* ---------- 메뉴 화면 ---------- */
+    #menuScreen {
+      display: none;
+      position: fixed; /* ✅ 최상단으로 고정 */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9999;
+      background-color: #f8f8f8;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    #menuScreen.active {
+      display: flex;
+    }
+
+    h1 {
+      margin: 10px 0;
+    }
+
+    .desc {
+      margin-bottom: 15px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .btnGroup {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .btnGroup .label {
+      font-weight: bold;
+      margin-right: 8px;
+      color: #333;
+      pointer-events: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 17px;
+      border: none;
+      border-radius: 8px;
+      background-color: #ddd;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background-color: #7fffd4;
+      transform: scale(1.05);
+    }
+
+    .mainBtn {
+      background-color: #3b82f6;
+      color: white;
+      margin-top: 15px;
+      padding: 12px 28px;
+    }
+
+    .mode-desc {
+      margin-top: 5px;
+      font-size: 15px;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* ---------- 게임 & 결과 화면 ---------- */
+    #gameContainer {
+      display: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    #gameContainer.active {
+      display: block;
+    }
+
+    #resultScreen {
+      display: none;
+    }
+
+    #resultScreen.active {
+      display: block;
+    }
+
+    canvas {
+      display: block;
+      margin: 20px auto;
+      border: 1px solid #333;
+      background-color: #f2f2f2;
+      pointer-events: none; /* ✅ 메뉴 시 클릭 차단 */
+    }
+
+    body.game-started canvas {
+      pointer-events: auto; /* ✅ 게임 시작 시 클릭 허용 */
+    }
+
+    @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+    }
+
+    .invincible {
+    animation: blink 0.3s infinite;
+    }

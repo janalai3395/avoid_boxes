@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avoid Boxes</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 메뉴 화면 -->
+  <div id="menuScreen" class="active">
+    <h1>🎮 Avoid Boxes 🎮</h1>
+    <p class="desc">
+      떨어지는 상자를 피해서 최대한 오래 생존하세요!  
+      <br><small>1P: A,D / 2P: ←,→</small>
+    </p>
+
+    <div class="btnGroup">
+      <div class="label">난이도</div>
+      <button data-diff="Easy">Easy</button>
+      <button data-diff="Normal">Normal</button>
+      <button data-diff="Hard">Hard</button>
+    </div>
+
+    <div class="btnGroup">
+      <div class="label">플레이어</div>
+      <button data-mode="1P">혼자</button>
+      <button data-mode="2P">둘이서</button>
+    </div>
+
+    <div class="btnGroup">
+    <div class="label">게임 모드</div>
+    <label><input type="checkbox" class="modeCheck" value="Item"> 아이템</label>
+    <label><input type="checkbox" class="modeCheck" value="Ghost"> 유령</label>
+    </div>
+
+    <p class="mode-desc">
+      ⭐ <b>아이템 모드:</b> 무적 아이템 등장 (3초간 무적)<br>
+      👻 <b>유령 모드:</b> 상자가 화면 절반 아래로 내려가면 사라짐
+    </p>
+
+    <button id="startBtn" class="mainBtn">게임 시작</button>
+  </div>
+
+  <!-- 게임 영역 -->
+  <div id="gameContainer">
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+  </div>
+
+  <!-- 결과 화면 -->
+  <div id="resultScreen">
+    <h2 id="resultText">Game Over!</h2>
+    <p id="resultTime">생존 시간: 0초</p>
+    <button id="backToMenu">메뉴로 돌아가기</button>
+  </div>
+
+  <script src="js/avoid_boxes.js"></script>
+</body>
+</html>
